@@ -1951,6 +1951,57 @@ table.rec tr:first-child>*{border-bottom-color:#D9D6F5!important}
   background:linear-gradient(#FFFFFF,#FFFFFF) padding-box,linear-gradient(160deg,#F9DE8B 0%,#E8B93C 28%,#B9821F 52%,#F3CE6B 76%,#C9962E 100%) border-box;
   box-shadow:inset 0 0 0 2px rgba(232,185,60,.35),0 0 0 1px rgba(146,106,58,.45),0 4px 14px rgba(90,55,20,.30)}
 input,textarea,select,[contenteditable="true"]{text-shadow:0 1px 1px rgba(31,42,68,.30),0 -1px 0 rgba(255,255,255,.9)!important}
+
+/* ================================================================
+   v77 五个小卷轴配色统一：① 首页每个卷轴下面的一对小方块（.ft）
+   改成与该卷轴边框相同的渐变色；② 点开后的详情页（卷轴弹窗）
+   内部配色与来源卷轴统一——卷轴木杆、两侧边带、标题、分组标题、
+   主按钮、总表页签/表头等一律用该卷轴的颜色，不再出现不搭的蓝/紫。
+   进度统计=蓝、前三名=品红、周末班总表=橙、假期班总表=绿、学生情况=珊瑚红。
+   ================================================================ */
+/* ---- ① 首页小方块与卷轴边框同色 ---- */
+.screen.i-jindu .ft{background:linear-gradient(#4FB2FF,#2E7CF6)!important}
+.screen.i-qiansan .ft{background:linear-gradient(#FF7AD9,#E843D8)!important}
+.screen.i-zhoumo .ft{background:linear-gradient(#FFB03A,#FF8A00)!important}
+.screen.i-jiaqi .ft{background:linear-gradient(#5ED97A,#28B463)!important}
+.screen.i-huizong .ft{background:linear-gradient(#FF8A7A,#FF4D4D)!important}
+/* ---- ② 进度统计（蓝） ---- */
+[data-test="stats-dlg"] .sheet.scroll{background:repeating-linear-gradient(0deg,rgba(46,124,246,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,#2E7CF6 0 7px,#FBFAFF 7px calc(100% - 7px),#2E7CF6 calc(100% - 7px))!important;box-shadow:0 18px 44px rgba(46,124,246,.30),0 0 0 1px rgba(143,193,247,.7)!important}
+[data-test="stats-dlg"] .sheet.scroll .rod{background:linear-gradient(#8FC1F7,#2E7CF6 35%,#BFD9FB 50%,#5B9BF0 70%,#1F4FA8)!important}
+[data-test="stats-dlg"] .sheet.scroll>h3,[data-test="stats-dlg"] .sheet.scroll .st-h{color:#2E7CF6!important}
+[data-test="stats-dlg"] .sheet.scroll .btn.pri{background:linear-gradient(135deg,#4FB2FF,#2E7CF6)!important;border-color:#2E7CF6!important}
+[data-test="stats-dlg"] .sheet.scroll .st-names{color:#2E7CF6!important}
+[data-test="stats-dlg"] .sheet.scroll .st-row:active,[data-test="stats-dlg"] .sheet.scroll .st-row.open{background:#EAF3FE!important}
+/* ---- ② 前三名（品红） ---- */
+[data-test="top3-dlg"] .sheet.scroll{background:repeating-linear-gradient(0deg,rgba(232,67,216,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,#E843D8 0 7px,#FBFAFF 7px calc(100% - 7px),#E843D8 calc(100% - 7px))!important;box-shadow:0 18px 44px rgba(232,67,216,.30),0 0 0 1px rgba(255,159,232,.7)!important}
+[data-test="top3-dlg"] .sheet.scroll .rod{background:linear-gradient(#FF9FE8,#E843D8 35%,#FFC4F2 50%,#F260E0 70%,#A8128F)!important}
+[data-test="top3-dlg"] .sheet.scroll>h3,[data-test="top3-dlg"] .sheet.scroll .st-h{color:#C218A8!important}
+[data-test="top3-dlg"] .sheet.scroll .btn.pri{background:linear-gradient(135deg,#FF7AD9,#E843D8)!important;border-color:#E843D8!important}
+[data-test="top3-dlg"] .sheet.scroll .tp-rk.r3{background:#C218A8!important}
+/* ---- ② 周末班总表（橙） ---- */
+[data-test="total-week"] .sheet.scroll{background:repeating-linear-gradient(0deg,rgba(255,138,0,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,#FF8A00 0 7px,#FBFAFF 7px calc(100% - 7px),#FF8A00 calc(100% - 7px))!important;box-shadow:0 18px 44px rgba(255,138,0,.30),0 0 0 1px rgba(255,196,107,.7)!important}
+[data-test="total-week"] .sheet.scroll .rod{background:linear-gradient(#FFC46B,#FF8A00 35%,#FFDCA8 50%,#FFA02E 70%,#C25E00)!important}
+[data-test="total-week"] .sheet.scroll>h3{color:#D96C00!important}
+[data-test="total-week"] .sheet.scroll .btn.pri{background:linear-gradient(135deg,#FFB03A,#FF8A00)!important;border-color:#FF8A00!important}
+[data-test="total-week"] .sheet.scroll .tt-tab-b.on{background:#FF8A00!important;border-color:#FF8A00!important;color:#fff!important}
+[data-test="total-week"] .sheet.scroll .pf-tab th{background:#FFF3E0!important}
+[data-test="total-week"] .sheet.scroll .tt-tab td.tt-note{color:#D96C00!important}
+/* ---- ② 假期班总表（绿） ---- */
+[data-test="total-holi"] .sheet.scroll{background:repeating-linear-gradient(0deg,rgba(40,180,99,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,#28B463 0 7px,#FBFAFF 7px calc(100% - 7px),#28B463 calc(100% - 7px))!important;box-shadow:0 18px 44px rgba(40,180,99,.30),0 0 0 1px rgba(143,230,163,.7)!important}
+[data-test="total-holi"] .sheet.scroll .rod{background:linear-gradient(#8FE6A3,#28B463 35%,#BDEFCC 50%,#4CC978 70%,#177A3D)!important}
+[data-test="total-holi"] .sheet.scroll>h3{color:#1E8449!important}
+[data-test="total-holi"] .sheet.scroll .btn.pri{background:linear-gradient(135deg,#5ED97A,#28B463)!important;border-color:#28B463!important}
+[data-test="total-holi"] .sheet.scroll .tt-tab-b.on{background:#28B463!important;border-color:#28B463!important;color:#fff!important}
+[data-test="total-holi"] .sheet.scroll .pf-tab th{background:#E8F8EE!important}
+[data-test="total-holi"] .sheet.scroll .tt-tab td.tt-note{color:#1E8449!important}
+/* ---- ② 学生情况（珊瑚红，选择学生 + 学生情况两页） ---- */
+[data-test="stu-pick"] .sheet.scroll,[data-test="stu-sum"] .sheet.scroll{background:repeating-linear-gradient(0deg,rgba(255,77,77,.05) 0 1px,transparent 1px 3px),linear-gradient(90deg,#FF4D4D 0 7px,#FBFAFF 7px calc(100% - 7px),#FF4D4D calc(100% - 7px))!important;box-shadow:0 18px 44px rgba(255,77,77,.30),0 0 0 1px rgba(255,171,158,.7)!important}
+[data-test="stu-pick"] .sheet.scroll .rod,[data-test="stu-sum"] .sheet.scroll .rod{background:linear-gradient(#FFAB9E,#FF4D4D 35%,#FFCFC7 50%,#FF6E5E 70%,#C22E22)!important}
+[data-test="stu-pick"] .sheet.scroll>h3,[data-test="stu-sum"] .sheet.scroll>h3,
+[data-test="stu-pick"] .sheet.scroll .st-h,[data-test="stu-sum"] .sheet.scroll .st-h{color:#D63A2A!important}
+[data-test="stu-pick"] .sheet.scroll .btn.pri,[data-test="stu-sum"] .sheet.scroll .btn.pri{background:linear-gradient(135deg,#FF8A7A,#FF4D4D)!important;border-color:#FF4D4D!important}
+[data-test="stu-pick"] .sheet.scroll .pk-b{border-color:rgba(255,77,77,.5)!important;color:#D63A2A!important}
+[data-test="stu-sum"] .sheet.scroll .sum-txt{color:#D63A2A!important}
 </style>
 <meta property="og:title" content="课时记录" />
 <meta property="og:description" content="一个用于管理和跟踪学生课时进度的数字化记录工具" />
