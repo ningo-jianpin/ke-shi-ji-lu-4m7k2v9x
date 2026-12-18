@@ -1,7 +1,7 @@
 /* 课时记录 · 离线 Service Worker：首次在线打开后缓存整页，断网也能正常运行
    页面本身用"在线优先"：联网时总是取最新版，断网时读缓存。
    这样以后再换图标、改内容，手机打开一次就能更新，不会被旧缓存卡住。 */
-const CACHE = 'keshi-v2';
+const CACHE = 'keshi-v3';
 const CORE = ['./', 'index.html'];
 
 self.addEventListener('install', (e) => {
